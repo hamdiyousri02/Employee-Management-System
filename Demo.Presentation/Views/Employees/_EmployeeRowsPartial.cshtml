@@ -1,0 +1,19 @@
+﻿@model IEnumerable<EmployeeDto>
+
+@foreach (var employee in Model)
+{
+    <tr>
+        <td class="fw-semibold">@employee.Name</td>
+        <td>@employee.Email</td>
+        <td>@employee.EmpType</td>
+        <td>@employee.Age</td>
+        <td>@employee.Department</td>
+        <td>@employee.Salary</td>
+        <td>
+            <i class="@(employee.IsActive ? "text-success fas fa-check-circle" : "text-danger fas fa-times-circle")"></i>
+        </td>
+        <td>@employee.EmpGender</td>
+
+        <partial name="_ButtonPartialView" model="employee.Id" />
+    </tr>
+}

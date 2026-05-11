@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Demo.BusinessLogic/Demo.BusinessLogic.csproj" Id="30345e06-277c-459b-ae67-9dd5a3f65730" />
+  <Project Path="Demo.DataAccess/Demo.DataAccess.csproj" Id="91486cec-84cf-4bae-8e15-0756ba93f4f3" />
+  <Project Path="Demo.Presentation/Demo.Presentation.csproj" />
+</Solution>

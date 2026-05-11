@@ -1,0 +1,35 @@
+﻿@model DepartmentViewModel
+
+<div class="row g-4">
+
+    <!-- Code -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Code"></label>
+        <input asp-for="Code" class="form-control" />
+        <span asp-validation-for="Code" class="text-danger small"></span>
+    </div>
+
+    <!-- Name -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+
+    <!-- Description -->
+    <div class="col-12">
+        <label class="form-label fw-semibold" asp-for="Description"></label>
+        <textarea asp-for="Description"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Enter department description..."></textarea>
+    </div>
+
+    <!-- Date Of Creation -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="DateOfCreation"></label>
+        <input asp-for="DateOfCreation" type="date" class="form-control" />
+        <span asp-validation-for="DateOfCreation" class="text-danger small"></span>
+    </div>
+
+</div>

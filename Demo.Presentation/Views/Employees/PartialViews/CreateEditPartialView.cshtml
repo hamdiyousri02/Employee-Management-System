@@ -1,0 +1,114 @@
+﻿@inject IDepartmentService departmentService
+@model EmployeeViewModel
+
+@{
+    var Deparments = new SelectList(await departmentService.GetAllAsync(), "Id", "Name");
+}
+
+<div class="row g-4">
+
+    <!-- Name -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+
+    <!-- Image -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Image"></label>
+        <input asp-for="Image" type="file" accept=".jpg,.png,.webp" class="form-control" />
+        <span asp-validation-for="Image" class="text-danger small"></span>
+    </div>
+
+    <!-- Email -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <!-- Address -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Address"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger small"></span>
+    </div>
+
+    <!-- Phone -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+    </div>
+
+    <!-- Age -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Age"></label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger small"></span>
+    </div>
+
+    <!-- Hiring Date -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="HiringDate"></label>
+        <input asp-for="HiringDate" type="date" class="form-control" />
+        <span asp-validation-for="HiringDate" class="text-danger small"></span>
+    </div>
+
+    <!-- Salary -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="Salary"></label>
+        <input asp-for="Salary" class="form-control" />
+        <span asp-validation-for="Salary" class="text-danger small"></span>
+    </div>
+
+    <!-- Department -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="DepartmentId"></label>
+        <select asp-for="DepartmentId"
+                asp-items="Deparments"
+                class="form-select">
+            <option value="" disabled selected hidden>Choose Department</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+    </div>
+
+    <!-- Gender -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold d-block" asp-for="Gender"></label>
+        <div class="d-flex gap-3 flex-wrap mt-1">
+            @foreach (Gender genderOption in Enum.GetValues<Gender>())
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="radio"
+                           asp-for="Gender"
+                           value="@genderOption" />
+                    <label class="form-check-label">@genderOption</label>
+                </div>
+            }
+        </div>
+        <span asp-validation-for="Gender" class="text-danger small d-block"></span>
+    </div>
+
+    <!-- Employee Type -->
+    <div class="col-md-6">
+        <label class="form-label fw-semibold" asp-for="EmployeeType"></label>
+        <select asp-for="EmployeeType"
+                asp-items="Html.GetEnumSelectList<EmployeeType>()"
+                class="form-select">
+            <option value="" disabled selected hidden>Select Employee Type</option>
+        </select>
+        <span asp-validation-for="EmployeeType" class="text-danger small"></span>
+    </div>
+
+    <!-- Is Active -->
+    <div class="col-12">
+        <div class="form-check mt-2">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label fw-semibold"></label>
+        </div>
+    </div>
+
+</div>

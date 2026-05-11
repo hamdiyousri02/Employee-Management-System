@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MVC Project</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Demo.Presentation.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+          crossorigin="anonymous" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- 🔹 Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    MVC Project
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="fa-solid fa-house me-1"></i> Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                                <i class="fa-solid fa-shield-halved me-1"></i> Privacy
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Department" asp-action="Index">
+                                <i class="fa-solid fa-building me-1"></i> Departments
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Employees" asp-action="Index">
+                                <i class="fa-solid fa-users me-1"></i> Employees
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- 🔴 Logout -->
+                    <a class="btn btn-danger btn-sm"
+                       asp-controller="Account"
+                       asp-action="Logout">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Log Out
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- 🔹 Main Content -->
+    <main class="container my-4 flex-fill">
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        @RenderBody()
+    </main>
+
+    <!-- 🔹 Footer -->
+    <footer class="border-top text-muted py-3 mt-auto">
+        <div class="container text-center">
+            &copy; 2025 - Demo.Presentation |
+            <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none">
+                Privacy
+            </a>
+        </div>
+    </footer>
+
+    <!-- 🔹 Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @RenderSection("ValidateScripts", required: false)
+    <script>
+        window.onpageshow = function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        };
+    </script>
+</body>
+</html>

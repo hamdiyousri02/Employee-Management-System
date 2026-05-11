@@ -1,0 +1,146 @@
+﻿@model EmployeeDetailsDto
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container my-5">
+
+    <!-- 🖼️ Profile Header -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body text-center">
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Url.Content(Model.ImagePath)"
+                     class="rounded-circle shadow mb-3"
+                     style="width:160px; height:160px; object-fit:cover;"
+                     alt="Employee Image" />
+            }
+            else
+            {
+                <p class="text-muted fst-italic mb-3">
+                    No image found
+                </p>
+            }
+
+            <h4 class="fw-bold mb-0">@Model.Name</h4>
+            <small class="text-muted">@Model.EmployeeType</small>
+        </div>
+    </div>
+
+    <!-- 📑 Tabs Card -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <ul class="nav nav-tabs card-header-tabs" id="employeeTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" data-bs-toggle="tab"
+                            data-bs-target="#general" type="button">
+                        General
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="tab"
+                            data-bs-target="#administration" type="button">
+                        Administration
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card-body tab-content">
+
+            <!-- 🔹 General Tab -->
+            <div class="tab-pane fade show active" id="general">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input class="form-control" value="@Model.Email" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Phone</label>
+                        <input class="form-control" value="@Model.PhoneNumber" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Address</label>
+                        <input class="form-control" value="@Model.Address" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Department</label>
+                        <input class="form-control" value="@Model.Department" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Gender</label>
+                        <input class="form-control" value="@Model.Gender" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Age</label>
+                        <input class="form-control" value="@Model.Age" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Hiring Date</label>
+                        <input class="form-control" value="@Model.HiringDate" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Salary</label>
+                        <input class="form-control" value="@Model.Salary" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Status</label>
+                        <input class="form-control" value="@(Model.IsActive ? "Active" : "Inactive")" readonly />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 🔹 Administration Tab -->
+            <div class="tab-pane fade" id="administration">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Created By</label>
+                        <input class="form-control" value="@Model.CreatedBy" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Created On</label>
+                        <input class="form-control" value="@Model.CreatedOn" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Last Modified By</label>
+                        <input class="form-control" value="@Model.LastModifiedBy" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Last Modified On</label>
+                        <input class="form-control" value="@Model.LastModifiedOn" readonly />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 🔘 Actions -->
+            <div class="mt-4 text-end">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">
+                    Edit
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary ms-2">
+                    Back to list
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

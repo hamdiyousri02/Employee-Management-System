@@ -1,0 +1,112 @@
+﻿@using Demo.BusinessLogic.DataTransferObjects.DepartmentDtos
+@model DepartmentDetailsDto
+
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<div class="container my-5">
+
+    <!-- Header -->
+    <h2 class="mb-4 fw-bold">Department Details</h2>
+
+    <!-- Tabs Card -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white">
+            <ul class="nav nav-tabs card-header-tabs" id="departmentTabs" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active"
+                            data-bs-toggle="tab"
+                            data-bs-target="#general"
+                            type="button">
+                        General
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link"
+                            data-bs-toggle="tab"
+                            data-bs-target="#administration"
+                            type="button">
+                        Administration
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="card-body tab-content">
+
+            <!-- 🔹 General Tab -->
+            <div class="tab-pane fade show active" id="general">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Code</label>
+                        <input class="form-control" value="@Model.Code" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Name</label>
+                        <input class="form-control" value="@Model.Name" readonly />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea class="form-control" rows="3" readonly>
+@Model.Description
+                        </textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Date Of Creation</label>
+                        <input class="form-control" value="@Model.DateOfCreation" readonly />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 🔹 Administration Tab -->
+            <div class="tab-pane fade" id="administration">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Created By</label>
+                        <input class="form-control" value="@Model.CreatedBy" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Created On</label>
+                        <input class="form-control" value="@Model.DateOfCreation" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Last Modified By</label>
+                        <input class="form-control" value="@Model.LastModifiedBy" readonly />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Last Modified On</label>
+                        <input class="form-control" value="@Model.LastModifiedOn" readonly />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-4 text-end">
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    Edit
+                </a>
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary ms-2">
+                    Back to list
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
